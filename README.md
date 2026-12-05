@@ -18,7 +18,12 @@ The Aacharya Shree Chikitsalay logo is the app icon (`res/mipmap-*`) and appears
     (the website can read that status).
 - Retries a failed message up to 3 times. Never double-sends.
 
-## Build the APK
+## Build the APK (easiest: let GitHub build it)
+Open the repository on GitHub > **Actions** > **Build APK** > the latest run > download the **MedPulseSMS-debug-apk**
+artifact (a zip containing `app-debug.apk`). Install that on the phone. No Android Studio needed.
+
+### Or build locally
+Needs JDK 17 and the Android SDK; the Gradle wrapper is included (`./gradlew assembleDebug`).
 1. Install Android Studio (Hedgehog or newer). File > Open > this folder. Let it sync.
 2. Build > Build Bundle(s)/APK(s) > Build APK(s). Copy `app/build/outputs/apk/debug/app-debug.apk` to the phone and install it
    (allow "install unknown apps").

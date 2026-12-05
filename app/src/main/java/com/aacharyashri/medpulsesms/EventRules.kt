@@ -55,7 +55,7 @@ class EventRules(private val api: Api, private val store: Store) {
     }
 
     private fun changed(entity: String, status: JSONObject? = null, limit: Int = 60): List<JSONObject> =
-        api.list(entity, status ?: JSONObject(), sort = "-updated_date", limit = limit).filter(::recent)
+        api.list(entity, status ?: JSONObject(), sort = "-updated_date", limit = limit).filter { recent(it) }
 
     private fun str(o: JSONObject, k: String) = o.optString(k).let { if (it == "null") "" else it }
 
