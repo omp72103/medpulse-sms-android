@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- PLACEHOLDER — replace with the real hospital logo: drop logo.png into
-     res/drawable-nodpi/, delete this file, and rename it hospital_logo.png -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
-    <path android:fillColor="#1D6FD8" android:pathData="M48,48m-44,0a44,44 0,1 1,88 0a44,44 0,1 1,-88 0" />
-    <path android:fillColor="#FFFFFF" android:pathData="M42,22h12v20h20v12h-20v20h-12v-20h-20v-12h20z" />
-</vector>

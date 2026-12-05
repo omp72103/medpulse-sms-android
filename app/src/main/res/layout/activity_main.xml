@@ -11,8 +11,8 @@
         android:padding="20dp">
 
         <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
             android:src="@drawable/hospital_logo"
             android:contentDescription="Hospital logo"
             android:layout_marginBottom="8dp" />
@@ -102,6 +102,7 @@
                 <EditText android:id="@+id/inputHour" android:layout_width="64dp" android:layout_height="wrap_content" android:inputType="number" android:maxLength="2" />
             </LinearLayout>
 
+            <Button android:id="@+id/btnCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Check connection with the website" style="@style/Widget.Material3.Button.OutlinedButton" />
             <Button android:id="@+id/btnTest" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Send a test SMS to my own number" style="@style/Widget.Material3.Button.OutlinedButton" />
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Recent activity" android:textStyle="bold" />

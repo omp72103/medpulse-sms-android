@@ -4,9 +4,7 @@ Runs on ONE hospital Android phone and sends text messages from that phone's SIM
 (no SMS gateway, no per-message service fees — your SIM plan's SMS rates apply).
 
 ## Logo
-`app/src/main/res/drawable/hospital_logo.xml` is a placeholder. To use the real logo: put it at
-`app/src/main/res/drawable-nodpi/hospital_logo.png`, delete the placeholder `.xml`, rebuild. It is used as the
-app icon and on the home screen.
+The Aacharya Shree Chikitsalay logo is the app icon (`res/mipmap-*`) and appears on the home screen (`res/drawable-nodpi/hospital_logo.png`).
 
 ## What it does
 - Signs in with a staff mobile + password (same login as the website).
@@ -24,7 +22,7 @@ app icon and on the home screen.
 1. Install Android Studio (Hedgehog or newer). File > Open > this folder. Let it sync.
 2. Build > Build Bundle(s)/APK(s) > Build APK(s). Copy `app/build/outputs/apk/debug/app-debug.apk` to the phone and install it
    (allow "install unknown apps").
-3. Open the app, sign in, tap **Allow sending SMS**, and **Keep running in background**. Use **Send a test SMS**.
+3. Open the app, sign in, tap **Check connection with the website** (it tests sign-in and read/write access and shows exactly what fails), then, tap **Allow sending SMS**, and **Keep running in background**. Use **Send a test SMS**.
 4. Leave the phone powered on, with signal and data.
 
 ## Notes
@@ -32,5 +30,5 @@ app icon and on the home screen.
 - Messages can only be sent while the phone has a SIM with SMS enabled. Indian operators may require
   promotional/transactional content rules; reminders to existing patients are service messages.
 - Google Play restricts SMS permissions, so distribute this as a direct APK for hospital use.
-- Not yet compiled or run on a device. If the sign-in or data calls fail, the activity log in the app shows the HTTP error.
+- The logo supplied is 160 px, so it looks soft at large sizes; supply a larger PNG for a sharper icon. Not yet compiled or run on a device. If the sign-in or data calls fail, the activity log in the app shows the HTTP error.
 - Only changes made AFTER this phone signs in are texted (old history is never sent), and nothing is sent 9 pm - 7 am.

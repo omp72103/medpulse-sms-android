@@ -65,7 +65,11 @@ class Api(private val store: Store) {
     fun list(entity: String, query: JSONObject = JSONObject(), sort: String = "-created_date", limit: Int = 100, auth: Boolean = true): List<JSONObject> {
         val q = URLEncoder.encode(query.toString(), "UTF-8")
         val path = "/entities/$entity?q=$q&sort=${URLEncoder.encode(sort, "UTF-8")}&limit=$limit"
-        val text = if (auth) withAuth { request("GET", path) } else request("GET", path, auth = false)
+        fun get(pth: String) = if (auth) withAuth { request("GET", pth) } else request("GET", pth, auth = false)
+        // Older/newer Base44 deployments expose the list route at either path.
+        val text = try { get(path) } catch (e: ApiException) {
+            if (e.code == 404 || e.code == 405) get(path.replaceFirst("?", "/v2/list?")) else throw e
+        }
         val trimmed = text.trim()
         val arr = if (trimmed.startsWith("[")) JSONArray(trimmed) else JSONObject(trimmed).optJSONArray("items") ?: JSONArray()
         return (0 until arr.length()).map { arr.getJSONObject(it) }
@@ -76,4 +80,21 @@ class Api(private val store: Store) {
 
     fun update(entity: String, id: String, data: JSONObject): JSONObject =
         JSONObject(withAuth { request("PUT", "/entities/$entity/$id", data) })
+
+    /** One-tap health check shown in the app: sign-in, read and write access to the queue. */
+    fun diagnose(): List<String> {
+        val out = ArrayList<String>()
+        fun step(name: String, block: () -> String) {
+            out.add(try { "OK    $name — ${block()}" } catch (e: Exception) { "FAIL  $name — ${e.message}" })
+        }
+        step("Sign in") { if (store.token.isBlank()) login(store.loginEmail, store.password); "token received" }
+        step("Read SmsOutbox") { "${list("SmsOutbox", limit = 1).size} row(s) visible" }
+        step("Read Patient") { "${list("Patient", limit = 1).size} row(s) visible" }
+        step("Read Appointment") { "${list("Appointment", limit = 1).size} row(s) visible" }
+        step("Write SmsOutbox") {
+            val r = create("SmsOutbox", JSONObject().put("to_mobile", "0000000000").put("message", "connection test").put("status", "cancelled").put("category", "other"))
+            "created ${r.optString("id")}"
+        }
+        return out
+    }
 }

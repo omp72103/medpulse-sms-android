@@ -38,6 +38,16 @@ class MainActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.txtLog).postDelayed({ render() }, 4000)
         }
         findViewById<Button>(R.id.btnTest).setOnClickListener { sendTest() }
+        findViewById<Button>(R.id.btnCheck).setOnClickListener {
+            toast("Checking connection…")
+            lifecycleScope.launch {
+                val lines = withContext(Dispatchers.IO) { Api(store).diagnose() }
+                lines.forEach { store.log(it) }
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle("Connection check")
+                    .setMessage(lines.joinToString("\n\n")).setPositiveButton("OK", null).show()
+                render()
+            }
+        }
         findViewById<Button>(R.id.btnLogout).setOnClickListener {
             SyncWorker.cancel(this); store.signOut(); render()
         }
@@ -49,7 +59,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onResume() { super.onResume(); render() }
+    override fun onResume() { super.onResume(); render(); if (store.isSignedIn) SyncWorker.syncNow(this) }
 
     private fun signIn() {
         val id = findViewById<EditText>(R.id.inputId).text.toString().trim()
